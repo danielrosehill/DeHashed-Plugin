@@ -1,6 +1,6 @@
 {
   "name": "dehashed",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "DeHashed v2 API: exact-match breach search for emails, usernames, phones, names, addresses; free password-exposure check by SHA-256.",
   "author": {
     "name": "Daniel Rosehill",

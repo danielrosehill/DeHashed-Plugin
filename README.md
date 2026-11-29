@@ -1,4 +1,4 @@
-# DeHashed (private Claude Code plugin)
+# DeHashed
 
 Skills for the [DeHashed](https://dehashed.com) v2 API.
 
