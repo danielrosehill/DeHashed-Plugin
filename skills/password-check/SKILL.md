@@ -9,6 +9,8 @@ Uses `POST /v2/search-password`, which is **free and needs no subscription**. Th
 password is hashed locally (SHA-256); only the hash is sent. The answer is a count of
 breach records containing that password, not who used it.
 
+> The script needs `DEHASHED_API_KEY` in the environment; if the user injects secrets with a wrapper, prefix `python3` with it.
+
 ## Inputs
 
 - One or more passwords, from a file or a selectors file (`<SUBJECT>_PASSWORD_<label>=...`).
@@ -18,8 +20,8 @@ breach records containing that password, not who used it.
 1. Locate the script as in the `breach-search` skill (`${PLUGIN_ROOT}/scripts/dehashed.py`,
    or fetched to `${WORKSPACE:dehashed}/bin/dehashed.py`).
 2. Never put a password on the command line (shell history, `ps`). Use one of:
-   - `with-secrets python3 -I <script> password --selectors <file> [--only SUBJECT]`
-   - `with-secrets python3 -I <script> password < <file-with-one-password-per-line>`
+   - `python3 -I <script> password --selectors <file> [--only SUBJECT]`
+   - `python3 -I <script> password < <file-with-one-password-per-line>`
    - For a password the user types in chat: write it to a temp file with mode 600, pipe
      it in, then delete the file.
 3. Report each label with `results_found`. Any count above 0 means the password is in

@@ -1,9 +1,18 @@
 {
   "name": "dehashed",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DeHashed v2 API: exact-match breach search for emails, usernames, phones, names, addresses; free password-exposure check by SHA-256.",
-  "author": {"name": "Daniel Rosehill", "url": "https://github.com/danielrosehill"},
-  "repository": "https://github.com/danielrosehill/Claude-DeHashed-Plugin",
+  "author": {
+    "name": "Daniel Rosehill",
+    "url": "https://github.com/danielrosehill"
+  },
+  "repository": "https://github.com/danielrosehill/DeHashed-Plugin",
   "license": "MIT",
-  "keywords": ["dehashed", "breach", "osint", "privacy", "security"]
+  "keywords": [
+    "dehashed",
+    "breach",
+    "osint",
+    "privacy",
+    "security"
+  ]
 }

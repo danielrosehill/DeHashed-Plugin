@@ -9,6 +9,8 @@ Exact-match search of DeHashed's breach corpus via `scripts/dehashed.py search`.
 Costs 1 search credit per request; needs an active DeHashed **search subscription**
 (credits alone return HTTP 401).
 
+> The script needs `DEHASHED_API_KEY` in the environment; if the user injects secrets with a wrapper, prefix `python3` with it.
+
 ## Inputs
 
 - Selectors: `field:value` queries (`email:`, `username:`, `phone:`, `name:`,
@@ -20,12 +22,12 @@ Costs 1 search credit per request; needs an active DeHashed **search subscriptio
 
 1. Locate the script. In an installed plugin it is `${PLUGIN_ROOT}/scripts/dehashed.py`.
    Otherwise fetch it once:
-   `mkdir -p ${WORKSPACE:dehashed}/bin && gh api repos/danielrosehill/Claude-DeHashed-Plugin/contents/scripts/dehashed.py -H "Accept: application/vnd.github.raw" > ${WORKSPACE:dehashed}/bin/dehashed.py`
+   `mkdir -p ${WORKSPACE:dehashed}/bin && gh api repos/danielrosehill/DeHashed-Plugin/contents/scripts/dehashed.py -H "Accept: application/vnd.github.raw" > ${WORKSPACE:dehashed}/bin/dehashed.py`
 2. Check access and plan, spending nothing:
-   `with-secrets python3 -I <script> search --dry-run --selectors <file>` (or queries).
+   `python3 -I <script> search --dry-run --selectors <file>` (or queries).
    If it reports no search subscription, stop and tell the user to renew; don't retry.
 3. Tell the user the number of queries (= minimum credits) before a run of more than ~10.
-4. Run: `with-secrets python3 -I <script> search --selectors <file> [--only SUBJECT] --out <dir>`.
+4. Run: `python3 -I <script> search --selectors <file> [--only SUBJECT] --out <dir>`.
    Prefer a selectors file to putting someone's identifiers on the command line.
 5. Report from `<slug>_summary.md`: records, sources, plaintext-password counts.
    Read `_readable.txt` for detail. Never paste plaintext passwords into chat unless asked.
@@ -46,4 +48,4 @@ calling project. The skill writes nothing else, except the fetched script under
   compromises, map each source to its breach date (e.g. haveibeenpwned.com) and compare.
 - Never search SSN or DOB. The script skips those selector kinds on purpose.
 - Rate limit is 20 req/s; 429 means slow down.
-- `with-secrets python3 -I <script> info` shows `search_access` and credit balance for free.
+- `python3 -I <script> info` shows `search_access` and credit balance for free.

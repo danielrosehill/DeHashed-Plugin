@@ -2,7 +2,7 @@
 """DeHashed v2 API client: breach search, free password-hash check, account info.
 
 Standard library only. Run with `python3 -I`. The API key comes from the environment
-(DEHASHED_API_KEY), normally injected by `with-secrets` from Infisical.
+(DEHASHED_API_KEY), read from the environment.
 
 Subcommands
   info                         credits and search-subscription status (free)
@@ -51,7 +51,7 @@ MAX_PAGES = 5       # 5 x 10,000 = API ceiling of 50,000 results per query
 def key():
     k = os.environ.get("DEHASHED_API_KEY") or os.environ.get("DEHASHED_KEY")
     if not k:
-        sys.exit("DEHASHED_API_KEY is not set. Run under `with-secrets` (Infisical).")
+        sys.exit("DEHASHED_API_KEY is not set. Export it or run under your secrets wrapper.")
     return k
 
 
